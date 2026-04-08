@@ -1,16 +1,30 @@
 # Schema Registry Lite
 
-TypeScript service-style project for schema version governance. It focuses on state transitions, operational rules, and deterministic tests rather than UI polish.
+TypeScript registry project for storing schema versions, validating compatibility, and surfacing evolution history.
 
-## What It Shows
+## Why This Exists
 
-- event contracts, compatibility rules, and governance APIs
-- typed domain logic separated from transport
-- Node test coverage and production-style scripts
+Modeled after the kind of internal platform component teams use to keep event schemas from drifting into production breakage.
 
-## Scripts
+## What This Demonstrates
+
+- versioned schema registration and compatibility checks
+- history-aware views instead of flat file storage only
+- tests focused on platform rules rather than boilerplate
+
+## Architecture
+
+1. schema versions are stored against named subjects
+1. compatibility rules compare new versions against existing history
+1. query surfaces summarize registration and evolution state
+
+## Run It
 
 ```bash
 npm test
 npm run build
 ```
+
+## Verification
+
+Run `npm test` and `npm run build` before publishing changes.
